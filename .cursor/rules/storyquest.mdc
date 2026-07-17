@@ -1,0 +1,12 @@
+---
+description: StoryQuest Arena hackathon conventions
+alwaysApply: true
+---
+
+# StoryQuest Arena
+
+- Stack: Next.js App Router, TypeScript, Tailwind, Yarn (`nodeLinker: node-modules`).
+- Keep API keys server-side only via `app/api/*/route.ts` proxies (ElevenLabs, Exa, Wispr).
+- Prefer MVP: Human vs AI opponent; Socket.IO multiplayer is stretch-only.
+- Every voice action must have a click fallback for demo reliability.
+- Do not commit `.env.local` or real API keys.
