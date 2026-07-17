@@ -1,0 +1,26 @@
+---
+description: Non-negotiable hard constraints for this repo
+alwaysApply: true
+---
+
+# Hard Constraints (Non-Negotiable)
+
+If a task seems to require breaking one of these, STOP and ask.
+
+- **Next.js App Router only** — no Pages Router (`pages/` dir).
+- **TypeScript everywhere** — all source is `.ts`/`.tsx`.
+- **No `any`** — prefer `unknown` + narrowing. If unavoidable, justify inline on the same line.
+- **Real APIs only** — actual ElevenLabs/Exa/Wispr calls, no mocked/hardcoded data unless explicitly asked.
+- **Secrets stay server-side** — never `NEXT_PUBLIC_` a secret; never send keys to the browser.
+- **No UI kits** — no shadcn/MUI/Chakra/Radix/Ant/Headless UI/DaisyUI. Tailwind CSS only.
+- **Realistic scope** — pragmatic and focused, no gold-plating.
+
+```ts
+// ❌ BAD: secret exposed to client
+const key = process.env.NEXT_PUBLIC_EXA_API_KEY;
+
+// ✅ GOOD: read secret only inside app/api/* route handlers
+const key = process.env.EXA_API_KEY;
+```
+
+Tooling: use **Yarn** (`yarn dev`, `yarn build`), not npm.

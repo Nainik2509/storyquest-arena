@@ -1,0 +1,33 @@
+---
+description: Layered architecture and folder conventions
+alwaysApply: true
+---
+
+# Architecture
+
+Feature-first, root-level (no `src/`). Single Next.js app, no separate backend.
+
+```
+app/            App Router: layout, pages, globals.css
+app/api/        Route Handlers (Node runtime) — REST endpoints
+components/     Presentational + client components (Tailwind only)
+lib/            Shared logic, utilities & types
+lib/api/        API clients and integrations
+```
+
+## Layers
+
+- **Routes (`app/api/*`)**: validate input, call external APIs, return typed responses.
+- **Pages (`app/*`)**: RSC data loading for first paint; compose client components.
+- **Components (`components/*`)**: UI behavior and interactions.
+- **Utilities (`lib/*`)**: API clients, helpers, shared types.
+
+## Type boundaries
+
+- Raw provider response shapes → `lib/api/types.ts`.
+- App-facing DTOs → `lib/types.ts`.
+- Normalize before data reaches the client; never leak raw payloads.
+
+## Tailwind v4 note
+
+Tailwind v4 uses `@import "tailwindcss";` in `app/globals.css` with auto content detection. There is **no `tailwind.config.ts`** and no `@tailwind base/components/utilities`. Define theme tokens via `@theme` in `globals.css`.
