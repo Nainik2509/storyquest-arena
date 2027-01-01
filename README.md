@@ -1,52 +1,56 @@
 # StoryQuest Arena
 
-A minimal Next.js project for running the local app and getting started quickly.
+Search any topic and get an AI overview with source links, plus learning materials labelled by credibility and difficulty. No sign-up: the library is stored in the browser.
 
-## Prerequisites
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4 and the [Exa](https://exa.ai) API.
 
-- Node.js 20 or newer
-- Yarn 4 or newer
+## Setup
 
-## Installation
+Needs Node.js 20+ and Yarn 4 (`corepack enable`).
 
 ```bash
-git clone <repository-url>
-cd storyquest-arena
 yarn install
-```
-
-Create a local environment file:
-
-```bash
 cp .env.local.example .env.local
 ```
 
-Fill in the required values in `.env.local` before starting the app.
+| Variable | Purpose |
+| --- | --- |
+| `EXA_API_KEY` | Server-side Exa key. Required. |
+| `NEXT_PUBLIC_APP_URL` | Public origin, used for canonical URLs, sitemap, robots, llms.txt and share images. Read at build time. |
 
-## Development
-
-Run the app locally:
-
-```bash
-yarn dev
-```
-
-Then open http://localhost:3000 in your browser.
-
-## Useful commands
+## Commands
 
 ```bash
-yarn dev
-yarn build
+yarn dev            # http://localhost:3000
 yarn lint
+yarn tsc --noEmit
+yarn build
+yarn start
 ```
 
-## Project structure
+## Pages
+
+| URL | Indexed | Content |
+| --- | --- | --- |
+| `/` | Yes | Search, trending materials, how it works |
+| `/topics/[subject]` | Yes | Materials for one subject, revalidated hourly |
+| `/search` | No | Results, AI overview, filters |
+| `/learn/[id]` | No | Reader for one source |
+| `/library` | No | Saved and recently viewed |
+
+## Project layout
 
 ```text
-app/          # App Router pages and route handlers
-components/  # UI components
-lib/          # Shared logic and helpers
-public/       # Static assets
+app/          # Pages, API routes, robots, sitemap, llms.txt, icons, share image
+components/   # UI components
+lib/          # Exa client, normalization, scoring, site and SEO helpers
 ```
 
+Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).
+
+## Deploying
+
+1. Set `EXA_API_KEY` and `NEXT_PUBLIC_APP_URL` (the real `https://` origin) before building.
+2. Submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
+The API routes have no rate limit, so add one at the host before public launch: each uncached request costs an Exa call.
